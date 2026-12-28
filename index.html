@@ -300,7 +300,6 @@ footer{padding:26px 20px 30px;text-align:center;font-size:12.5px;color:var(--mut
 }
 @media (min-width:900px){
   body{font-size:18px}
-  .venues{grid-template-columns:repeat(3,minmax(0,1fr))}
   .couple{grid-template-columns:1fr 300px 1fr}
   .hero{align-items:center}
   .hero-bg,.hero::after{height:auto;bottom:0}
@@ -452,6 +451,17 @@ html:not(.js) .petals{display:none}
   .js .orn::before,.js .orn::after,.js .events::before,.js .event.reveal,.js .day-head.reveal .day-chip,.js .couple-photo.reveal img{transform:none}
   .js .person.reveal h3{letter-spacing:0}
 }
+/* music */
+.music-hint{margin:-10px 0 0;font-size:13px;letter-spacing:.04em;color:var(--gold-l);opacity:.9;font-family:var(--f-gu)}
+.music-btn{position:fixed;top:calc(12px + var(--safe-t));right:72px;z-index:60;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(226,201,143,.6);background:rgba(22,58,53,.8);color:var(--gold-l);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.music-btn .note{font-size:19px;line-height:1}
+.music-btn .eq{display:none;gap:2.5px;align-items:flex-end;height:16px}
+.music-btn .eq i{width:3px;height:6px;border-radius:2px;background:var(--gold-l);animation:eq .9s ease-in-out infinite alternate}
+.music-btn .eq i:nth-child(2){animation-delay:-.3s}.music-btn .eq i:nth-child(3){animation-delay:-.6s}.music-btn .eq i:nth-child(4){animation-delay:-.15s}
+.music-btn.on .eq{display:flex}.music-btn.on .note{display:none}
+.music-btn:not(.on)::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(226,201,143,.5);animation:ring 2.4s ease-out infinite}
+@keyframes eq{to{height:16px}}
+@media (prefers-reduced-motion:reduce){.music-btn .eq i{animation:none;height:10px}.music-btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -492,6 +502,7 @@ html:not(.js) .petals{display:none}
       <span class="env-seal">M&amp;C</span>
     </span>
   </button>
+  <p class="music-hint"><span aria-hidden="true">♪</span> <span class="gu">સંતૂરના મધુર સૂર સાથે</span><span class="en">Opens with music</span></p>
   <p class="env-hint" id="env-hint"><span class="gu">ખોલવા માટે સીલ પર ટેપ કરો</span><span class="en">Tap the seal to open</span></p>
 </div>
 
@@ -640,10 +651,10 @@ html:not(.js) .petals{display:none}
           <p class="detail"><span class="gu">સાંજે ૪:૩૦ કલાકે સચીન થી નીકળી ૬:૩૦ કલાકે ગભેણી ગામ મંદિર પાસે પહોંચશે.</span><span class="en">Leaves Sachin at 4:30 PM and reaches the temple in Gabheni village at 6:30 PM.</span></p>
           <div class="event-actions"></div>
         </li>
-        <li class="event card reveal" data-id="mandve-agaman" data-title-gu="માંડવે વરયાત્રા આગમન" data-title-en="Baraat Arrival at the Mandap" data-date="2027-02-02" data-start="21:00" data-end="00:00" data-end-date="2027-02-03" data-end-confirmed="false" data-venue="lagna">
+        <li class="event card reveal" data-id="mandve-agaman" data-title-gu="માંડવે વરયાત્રા આગમન" data-title-en="Baraat Arrival at the Mandap" data-date="2027-02-02" data-start="21:00" data-end="00:00" data-end-date="2027-02-03" data-end-confirmed="false" data-venue="sarang">
           <h4><span class="gu">માંડવે વરયાત્રા આગમન</span><span class="en">Baraat Arrival at the Mandap</span></h4>
           <p class="time"><span class="gu">રાત્રે ૯:૦૦ કલાકે</span><span class="en">9:00 PM</span></p>
-          <p class="where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="gu">લગ્ન સ્થળ — નવાબ સાહેબના કમ્પાઉન્ડમાં, સચિન</span><span class="en">Wedding venue — Nawab Saheb Compound, Sachin</span></span></p>
+          <p class="where"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><span class="gu">સારંગ ક્રિકેટ ગ્રાઉન્ડ, ગભેણી</span><span class="en">Sarang Cricket Ground, Gabheni</span></span></p>
           <div class="event-actions"></div>
         </li>
       </ol>
@@ -712,14 +723,6 @@ html:not(.js) .petals{display:none}
           <a class="btn" href="tel:+918866170197"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>88661 70197</a>
         </div>
       </article>
-      <article class="venue reveal d2">
-        <span class="sub"><span class="gu">કન્યા પક્ષ</span><span class="en">Bride's Side</span></span>
-        <h3>॥ ગામ ગભેણી ॥</h3>
-        <address><span class="gu">અ.સૌ. જ્યોતિબેન તથા સુરેન્દ્રભાઈ જયંતિભાઈ ખલાસી<br>ગામ ગભેણી · વરયાત્રા સાંજે ૬:૩૦ કલાકે</span><span class="en">Family of Jyotiben &amp; Surendrabhai Jayantibhai Khalasi<br>Gabheni village · Varyatra arrives 6:30 PM</span></address>
-        <div class="btn-row">
-          <a class="btn btn-gold" data-maps="gabheni" target="_blank" rel="noopener" href="https://maps.app.goo.gl/CW93f1DbYdNofR788"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span class="gu">દિશા જુઓ</span><span class="en">Directions</span></a>
-        </div>
-      </article>
     </div>
   </div>
 </section>
@@ -735,6 +738,7 @@ html:not(.js) .petals{display:none}
     <div class="track" id="track" tabindex="0" role="region" aria-label="Photo gallery — swipe or use arrow buttons">
       <figure class="shot" data-hide-on-error><button type="button" data-full="assets/photo-01.jpg"><img src="assets/photo-01-sm.jpg" width="640" height="853" loading="lazy" alt="Madhav and Cheshta standing together before a red velvet curtain decorated with flowers"></button></figure>
       <figure class="shot" data-hide-on-error><button type="button" data-full="assets/hero.jpg"><img src="assets/hero-sm.jpg" width="640" height="953" loading="lazy" alt="Cheshta in a pink saree with Madhav behind her, framed by a floral arch and red curtains"></button></figure>
+      <figure class="shot" data-hide-on-error><button type="button" data-full="assets/photo-09.jpg"><img src="assets/photo-09-sm.jpg" width="640" height="853" loading="lazy" alt="Madhav and Cheshta walking together beside a pool among palm trees"></button></figure>
       <figure class="shot" data-hide-on-error><button type="button" data-full="assets/photo-03.jpg"><img src="assets/photo-03-sm.jpg" width="640" height="853" loading="lazy" alt="Madhav in a navy embroidered bandhgala and Cheshta in a teal suit at a night event"></button></figure>
       <figure class="shot" data-hide-on-error><button type="button" data-full="assets/photo-05.jpg"><img src="assets/photo-05-sm.jpg" width="540" height="960" loading="lazy" alt="Madhav and Cheshta barefoot on a beach, looking at a phone together"></button></figure>
       <figure class="shot" data-hide-on-error><button type="button" data-full="assets/photo-04.jpg"><img src="assets/photo-04-sm.jpg" width="540" height="960" loading="lazy" alt="Mirror selfie of Madhav and Cheshta in olive outfits at a decorated venue"></button></figure>
@@ -895,9 +899,12 @@ const CONFIG = {
   venues: {
     shubh:   { gu: "શુભ સ્થળ", en: "Family Home (Shubh Sthal)", address: "43, Amar Swapna Society, Behind Post Office, Sachin, Surat, Gujarat", mapsUrl: "https://maps.app.goo.gl/674xyA1muNUUEmBt6" },
     lagna:   { gu: "લગ્ન સ્થળ", en: "Wedding Venue (Lagna Sthal)", address: "Nawab Saheb Compound, Sachin Station Road, Sachin Chokdi, Sachin, Surat, Gujarat", mapsUrl: "" },
+    sarang:  { gu: "સારંગ ક્રિકેટ ગ્રાઉન્ડ, ગભેણી", en: "Sarang Cricket Ground, Gabheni", address: "Sarang Cricket Ground, Gabheni, Surat, Gujarat", mapsUrl: "" },
     gabheni: { gu: "ગભેણી ગામ મંદિર", en: "Temple, Gabheni Village", address: "Temple, Gabheni Village, Surat, Gujarat", mapsUrl: "https://maps.app.goo.gl/CW93f1DbYdNofR788" }
   },
-  music: null   // e.g. { src: "assets/music.mp3", title: "..." } — licensed audio only; never autoplays
+  // Music: original santoor + tanpura + tabla tune, synthesised in the browser (no file, no copyright).
+  // Own licensed song instead: upload assets/music.mp3 and set src: "assets/music.mp3".
+  music: { src: "", startOnOpen: true, volume: 0.55 }
 };
 /* ===================================================================== */
 
@@ -940,6 +947,7 @@ const CONFIG = {
     if(!env || env.classList.contains("opening")) return;
     env.classList.add("opening");
     if(!skip && typeof window.mcBurst === "function") setTimeout(window.mcBurst, 650);
+    if(!skip && typeof window.mcMusicStart === "function") window.mcMusicStart();
     setTimeout(finishOpen, (skip || reduce) ? 0 : 1700);
   }
   if(env && !html.classList.contains("seen")){
@@ -1164,16 +1172,6 @@ const CONFIG = {
     doCopy();
   });
 
-  /* ---------- optional music (only if CONFIG.music is set; never autoplays) ---------- */
-  if(CONFIG.music && CONFIG.music.src){
-    const audio = new Audio(); audio.src = CONFIG.music.src; audio.loop = true; audio.preload = "none";
-    const b = document.createElement("button"); b.type = "button"; b.className = "lang-toggle"; b.style.right = "76px";
-    const label = () => { b.textContent = audio.paused ? "♪" : "❚❚"; b.setAttribute("aria-label", audio.paused ? "Play music" : "Pause music"); b.setAttribute("aria-pressed", String(!audio.paused)); };
-    b.addEventListener("click", () => { audio.paused ? audio.play().catch(()=>{}) : audio.pause(); });
-    audio.addEventListener("play", label); audio.addEventListener("pause", label); audio.addEventListener("error", () => b.remove());
-    label(); document.body.appendChild(b);
-  }
-
   setLang(lang());
 })();
 </script>
@@ -1280,6 +1278,134 @@ const CONFIG = {
     document.addEventListener("visibilitychange", kick); kick();
   }
 })();
+</script>
+<script>
+/* ===================== MUSIC =====================
+   Default: an ORIGINAL santoor + tanpura + soft tabla tune (Bhupali-style scale),
+   synthesised live with the Web Audio API — no audio file, no copyright.
+   If CONFIG.music.src is set, that licensed file plays instead.
+   Never autoplays: starts only from the guest's tap on the seal, or the ♪ button. */
+{
+  const cfg = (typeof CONFIG !== "undefined" && CONFIG.music) || null;
+  if(cfg){
+  const vol = typeof cfg.volume === "number" ? cfg.volume : .55;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "music-btn";
+  btn.innerHTML = '<span class="note" aria-hidden="true">♪</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  let playing = false, hiddenPause = false;
+  const label = () => { btn.classList.toggle("on", playing); btn.setAttribute("aria-pressed", String(playing)); btn.setAttribute("aria-label", playing ? "Pause music" : "Play music"); };
+
+  const fileEngine = src => {
+    const a = new Audio(); a.src = src; a.loop = true; a.preload = "none"; a.volume = vol;
+    a.addEventListener("error", () => { playing = false; btn.remove(); });
+    return { play(){ a.play().catch(() => { playing = false; label(); }); }, pause(){ a.pause(); } };
+  };
+
+  const synthEngine = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    let ctx, master, wet, timer = null;
+    const SA = 146.83, BPM = 70, BEAT = 60 / BPM, cache = {};
+    const hz = st => SA * Math.pow(2, st / 12);
+    /* original melody: [semitones from Sa, beats]; scale S R G P D */
+    const MEL = [[4,1],[2,1],[0,1],[-3,1],[0,1],[2,1],[4,2],[7,1],[4,1],[2,1],[4,1],[2,1],[0,3],
+                 [4,1],[7,1],[9,1],[12,1],[9,1],[7,1],[4,2],[4,1],[7,1],[9,1],[7,1],[4,1],[2,1],[0,2],
+                 [12,1],[14,1],[16,2],[14,1],[12,1],[9,2],[7,1],[9,1],[7,1],[4,1],[2,1],[0,3]];
+    const TAN = [-5, 0, 0, -12];          /* tanpura: Pa, Sa, Sa, low Sa */
+    const TABLA = "Dgntntdn";             /* keherwa-style, 8 matras */
+    let mi = 0, ti = 0, bi = 0, nextNote = 0, nextTan = 0, nextTabla = 0, tablaFrom = 0;
+
+    /* Karplus–Strong plucked string; two slightly detuned strings like a santoor course */
+    const ks = (freq, dur, decay, bright) => {
+      const sr = ctx.sampleRate, len = Math.floor(sr * dur), out = new Float32Array(len);
+      [[0, .55], [5, .45]].forEach(([cents, amp]) => {
+        const N = Math.max(2, Math.round(sr / (freq * Math.pow(2, cents / 1200)))), buf = new Float32Array(N);
+        let lp = 0; for(let i = 0; i < N; i++){ lp = bright * (Math.random() * 2 - 1) + (1 - bright) * lp; buf[i] = lp; }
+        for(let i = 0, idx = 0; i < len; i++){ const cur = buf[idx], nx = buf[(idx + 1) % N]; out[i] += cur * amp; buf[idx] = decay * .5 * (cur + nx); idx = (idx + 1) % N; }
+      });
+      const fade = Math.floor(sr * .3); for(let i = 0; i < fade; i++) out[len - 1 - i] *= i / fade;
+      const b = ctx.createBuffer(1, len, sr); b.getChannelData(0).set(out); return b;
+    };
+    const tone = (key, f, d, dec, br) => cache[key] || (cache[key] = ks(f, d, dec, br));
+    const pluck = (buf, t, g, pan) => {
+      const s = ctx.createBufferSource(), gn = ctx.createGain(); s.buffer = buf; gn.gain.value = g; s.connect(gn);
+      let node = gn; if(ctx.createStereoPanner){ const p = ctx.createStereoPanner(); p.pan.value = pan || 0; gn.connect(p); node = p; }
+      node.connect(master); node.connect(wet); s.start(t);
+    };
+    const drum = (t, f0, f1, d, g) => {
+      const o = ctx.createOscillator(), gn = ctx.createGain(); o.type = "sine";
+      o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d);
+      gn.gain.setValueAtTime(.0001, t); gn.gain.exponentialRampToValueAtTime(g, t + .008); gn.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(gn); gn.connect(master); gn.connect(wet); o.start(t); o.stop(t + d + .05);
+    };
+    const init = () => {
+      ctx = new AC();
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 0; master.connect(comp);
+      const conv = ctx.createConvolver(), sr = ctx.sampleRate, L = Math.floor(sr * 2.6), ir = ctx.createBuffer(2, L, sr);
+      for(let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for(let i = 0; i < L; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / L, 3); }
+      conv.buffer = ir; wet = ctx.createGain(); wet.gain.value = .32; wet.connect(conv); conv.connect(master);
+    };
+    const schedule = () => {
+      const ahead = ctx.currentTime + .4;
+      while(nextNote < ahead){
+        const [st, b] = MEL[mi], buf = tone("m" + st, hz(st + 12), 2.6, .9962, .85), pan = (Math.random() - .5) * .5;
+        pluck(buf, nextNote, .5, pan);
+        if(b >= 2){ pluck(buf, nextNote + BEAT * .5, .22, -pan); pluck(buf, nextNote + BEAT, .3, pan); }
+        if(b >= 3) pluck(buf, nextNote + BEAT * 2, .2, -pan);
+        if(mi % 7 === 0) pluck(tone("b" + st, hz(st), 3.2, .9975, .55), nextNote, .22, -.25);
+        nextNote += b * BEAT; mi = (mi + 1) % MEL.length;
+      }
+      while(nextTan < ahead){ const st = TAN[ti]; pluck(tone("t" + st, hz(st), 5, .9994, .3), nextTan, .26, ti % 2 ? .35 : -.35); nextTan += 1.2; ti = (ti + 1) % TAN.length; }
+      while(nextTabla < ahead){
+        if(nextTabla >= tablaFrom){
+          const k = TABLA[bi], t = nextTabla;
+          if(k === "D" || k === "d"){ drum(t, 120, 58, .45, k === "D" ? .32 : .22); drum(t, 340, 320, .12, .09); }
+          else if(k === "g") drum(t, 100, 60, .3, .14);
+          else if(k === "n") drum(t, 360, 340, .14, .1);
+          else drum(t, 560, 520, .06, .05);
+        }
+        nextTabla += BEAT / 2; bi = (bi + 1) % TABLA.length;
+      }
+    };
+    return {
+      play(){
+        if(!ctx) init();
+        if(ctx.state !== "running") ctx.resume();
+        const now = ctx.currentTime;
+        master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(vol, now + 2.5);
+        if(!timer){
+          const t = now + .08; nextNote = t; nextTan = t; nextTabla = t;
+          tablaFrom = tablaFrom ? t : t + BEAT * 16;   /* tabla joins after a short opening */
+          schedule(); timer = setInterval(schedule, 100);
+        }
+      },
+      pause(){
+        if(!ctx) return;
+        const now = ctx.currentTime;
+        master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(0, now + .6);
+        clearInterval(timer); timer = null;
+        setTimeout(() => { if(!timer && ctx.state === "running") ctx.suspend(); }, 800);
+      },
+      ctx: () => ctx
+    };
+  };
+
+  const engine = cfg.src ? fileEngine(cfg.src) : synthEngine();
+  if(engine){
+    label(); document.body.appendChild(btn);
+    const start = () => { if(playing) return; playing = true; label(); engine.play(); };
+    const stop = () => { if(!playing) return; playing = false; label(); engine.pause(); };
+    btn.addEventListener("click", () => playing ? stop() : start());
+    window.mcMusicStart = () => { if(cfg.startOnOpen !== false) start(); };
+    window.mcMusicEngine = engine;
+    document.addEventListener("visibilitychange", () => {
+      if(document.hidden && playing){ hiddenPause = true; engine.pause(); }
+      else if(!document.hidden && hiddenPause){ hiddenPause = false; if(playing) engine.play(); }
+    });
+  }
+  }
+}
 </script>
 </body>
 </html>
